@@ -1,4 +1,4 @@
-FROM node:22-slim AS prod
+FROM node:26-slim AS prod
 
 RUN apt update && apt --no-install-recommends install -y curl && apt clean \
   && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* && \
@@ -23,7 +23,7 @@ EXPOSE 5000
 
 CMD ["node", "src/server.js"]
 
-FROM node:22-slim AS dev
+FROM node:26-slim AS dev
 
 RUN apt update && apt --no-install-recommends install -y curl && apt clean \
   && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* && \
