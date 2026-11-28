@@ -1,4 +1,4 @@
-FROM node:22-slim AS builder
+FROM node:26-slim AS builder
 
 RUN npm install --ignore-scripts -g npm@12.2.3
 
@@ -27,7 +27,7 @@ EXPOSE 5173
 
 CMD ["nginx", "-g", "daemon off;"]
 
-FROM node:22-slim AS dev
+FROM node:26-slim AS dev
 
 RUN npm install --ignore-scripts -g npm@12.2.3 && addgroup --system nonroot \
     && adduser --system --group nonroot
